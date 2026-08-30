@@ -1,0 +1,43 @@
+/*
+ * The badge is a ::before pseudo-element on .notion-page-content, driven by
+ * the --notiontime-label custom property that content.js sets inline on the
+ * element. Notion's editor sweeps foreign DOM nodes and unknown attributes
+ * out of its editable region within milliseconds, but pseudo-elements are
+ * not DOM nodes and inline custom properties survive. When the property is
+ * unset, content: var() fails to substitute and no box is generated at all,
+ * so the badge auto-hides.
+ */
+.notion-page-content::before {
+  content: var(--notiontime-label);
+  display: block;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(55, 53, 47, 0.5);
+  margin-bottom: 4px;
+  /*
+   * Notion indents text glyphs 8px from the block box (6px block-inner
+   * wrapper + 2px contenteditable leaf; the title H1 uses padding: 8px).
+   * Match it so the badge aligns with the title and body text.
+   */
+  padding-left: 8px;
+}
+
+.notion-dark-theme .notion-page-content::before {
+  color: rgba(255, 255, 255, 0.44);
+}
+
+/*
+ * Invisible hover target overlaying the badge line; carries the native
+ * title tooltip with the absolute timestamps. Positioned by content.js
+ * inside .notion-scroller (which is position: relative), so it scrolls
+ * with the page.
+ */
+.nt-hover-strip {
+  position: absolute;
+  height: 18px;
+  background: transparent;
+  cursor: default;
+}

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+notiontime.zip
+*.zip
+.DS_Store
